@@ -1,4 +1,6 @@
 /node_modules/
+/osdk/node_modules/
+/osdk/sdk/dist/
 /dist/
 /src-tauri/target/
 /src-tauri/gen/schemas/
