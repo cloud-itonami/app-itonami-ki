@@ -1,5 +1,5 @@
 import { describe, it, beforeEach } from "node:test";
-import { expect } from "./expect.mjs";
+import { expect } from "./expect.mts";
 import { LocalStore } from "../dist/local-store.js";
 import {
   synthesize,

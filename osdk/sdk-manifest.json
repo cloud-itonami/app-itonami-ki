@@ -1,0 +1,87 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-ki-v1",
+  "ontologyApiName": "cloudItonamiKi",
+  "ontologySha256": "f53ed25d840bd496e1fabb1cd5904a20a0d4b205780d81873ce7266b115192b3",
+  "ontologyMetadataSha256": "9b1bb3f5b61c4999c4dfcb2c3050908887b0f8d84dac2763acf46fc41bfd52aa",
+  "sdkTreeSha256": "cc064d6992727fd12796141121b2ca29b47141a852291594961c9e8661aa6935",
+  "sdkSha256": "f5aae7d68f417d6d40a08243fe78303e8585784b5844f0592264c50dc74ebb47",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d9669a87d1868c92208a4ec1beadc04a226e5168b261e2bbeeb9d37df1612a51"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "309b9fd4a51eb65865101152431c36a97857bc956e22a1b9b155e4f8a2126978"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6dfc658fea5044712f2f22f11f34d81b19819474f0db2d2858128ae3c9b14c0b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAbsorb.ts",
+      "sha256": "488d5b2bb8be2686c88b82eca650de87ea6420de765d2a15fbd8e2e61547f1f1"
+    },
+    {
+      "path": "sdk/ontology/actions/recordBloom.ts",
+      "sha256": "73da0988317af797ad5a0fb4c635bb1a4b26c360decd9d2612b773d888d5662b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordRingSnapshot.ts",
+      "sha256": "9ae0c11b6baf4870d55ed2684477a14c40b91c560d3bec99d9135848ec6112b7"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSynthesis.ts",
+      "sha256": "ccf5ef6ca570a7da840c619aaf45191e470510f99a4a96b491fe77cbad95f0d3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyKiCharterGate.ts",
+      "sha256": "bdb95d63967e6bf151532038dc1c9e8a6decb301f09c5d6ddfcd0000f66f012b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "b6fd03e42f6f401a392e64c5659db17cc9a17141a4f13abb78464849c710a53c"
+    },
+    {
+      "path": "sdk/ontology/interfaces/KiGovernedArtifact.ts",
+      "sha256": "3e33ee718db1f096480e2e5a544fa6476c6dbc02e8a46959bdabc1a20ee5dfa5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "73b94401733fc7d9e6bfcb6f442bfcf9954688c7a2e209bfb7b9949e7b6b9f3b"
+    },
+    {
+      "path": "sdk/ontology/objects/AbsorbRecord.ts",
+      "sha256": "f62e38aa1cbf0d2e0340f25c8ff04ee0f0864b456bc595cea46cf9471fa9dfed"
+    },
+    {
+      "path": "sdk/ontology/objects/BloomRecord.ts",
+      "sha256": "855af1c074d851257177b66e3985e26ef2e25b1eeee8dfbfde456c6c80ad796a"
+    },
+    {
+      "path": "sdk/ontology/objects/KiCharterGate.ts",
+      "sha256": "de3425be353838724827865ac4a549296532e81d96cec72fbc38d496f2976ff1"
+    },
+    {
+      "path": "sdk/ontology/objects/KiGateReceipt.ts",
+      "sha256": "1d92861a3e99a0e2080a9f9cfe85d1f234080f55ff1231d85d038bc4c05b6fdd"
+    },
+    {
+      "path": "sdk/ontology/objects/RingSnapshot.ts",
+      "sha256": "25f1858490b5c8f2ea8d065f544a4ee11053c692c9adebe94927f448efb7bc5d"
+    },
+    {
+      "path": "sdk/ontology/objects/SynthesisRecord.ts",
+      "sha256": "8416602051cebd890bb38d97f25801c7c62c6b47b3f982932b2faad4addd0fa1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
