@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RingSnapshot } from './RingSnapshot.js';
-import type { KiGateReceipt } from './KiGateReceipt.js';
+import type { SynthesisRecord } from './SynthesisRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,39 +17,49 @@ import type {
 
 export namespace KiCharterGate {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'evaluatedAt'
     | 'executionMode'
-    | 'executionPlane'
-    | 'failureReason'
-    | 'gateCode'
-    | 'gateId'
-    | 'gateTitle'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'invariantSummary'
-    | 'ringId'
-    | 'validationDigest'
-    | 'verdict';
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly gateReceipts: KiGateReceipt.ObjectSet;
-    readonly ringSnapshot: $SingleLinkAccessor<RingSnapshot>;
+    readonly synthesisRecords: SynthesisRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,33 +75,9 @@ export namespace KiCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GateVerdict'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateTitle'
-     */
-    readonly gateTitle: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,27 +87,33 @@ export namespace KiCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'InvariantSummary'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invariantSummary: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ringId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,16 +135,16 @@ export interface KiCharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KiCharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KiCharterGate.ObjectSet;
     props: KiCharterGate.Props;
     linksType: KiCharterGate.Links;
     strictProps: KiCharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'KiCharterGate';
-    description: 'Fail-closed Ki charter gate (KI1-KI7) enforcing absorb input validation, causal stage ordering, integer permille confidence bounds, deterministic vascular parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and control-plane hygiene.';
+    description: 'A governance gate enforcing charter compliance before execution, with verdict and validation digest.';
     displayName: 'Ki Charter Gate';
     icon: {
       type: 'blueprint';
@@ -162,31 +153,42 @@ export interface KiCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateReceipts: $ObjectMetadata.Link<KiGateReceipt, true>;
-      ringSnapshot: $ObjectMetadata.Link<RingSnapshot, false>;
+      synthesisRecords: $ObjectMetadata.Link<SynthesisRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,33 +204,9 @@ export interface KiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GateVerdict'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateTitle'
-       */
-      gateTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,31 +216,37 @@ export interface KiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvariantSummary'
+       *   display name: 'OntologyVerificationState'
        */
-      invariantSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ringId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KiCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +256,7 @@ export const KiCharterGate = {
   type: 'object',
   apiName: 'KiCharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KiCharterGate',

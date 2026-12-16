@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BloomRecord } from './BloomRecord.js';
-import type { KiCharterGate } from './KiCharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,28 +17,37 @@ import type {
 
 export namespace RingSnapshot {
   export type PropertyKeys =
+    | 'bloomCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainParityVerified'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'executionPlane'
     | 'governanceStatus'
-    | 'period'
-    | 'ringDid'
-    | 'ringId'
-    | 'ringRkey'
-    | 'ringUri'
-    | 'snapshotCount'
-    | 'snapshotEndAt'
-    | 'snapshotStartAt'
+    | 'ontologyVerificationState'
+    | 'periodIso'
+    | 'repositoryAnchorId'
+    | 'snapshotAt'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly blooms: BloomRecord.ObjectSet;
-    readonly charterGates: KiCharterGate.ObjectSet;
+    readonly bloomRecords: $SingleLinkAccessor<BloomRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BloomCount'
+     */
+    readonly bloomCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +57,15 @@ export namespace RingSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'DomainParityVerified'
-     */
-    readonly domainParityVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,63 +75,39 @@ export namespace RingSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Period'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly period: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RingDid'
+     *   display name: 'PeriodIso'
      */
-    readonly ringDid: $PropType['string'] | undefined;
+    readonly periodIso: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ringId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RingRkey'
+     *   display name: 'SnapshotAt'
      */
-    readonly ringRkey: $PropType['string'] | undefined;
+    readonly snapshotAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RingUri'
+     *   display name: 'UpdatedAt'
      */
-    readonly ringUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotCount'
-     */
-    readonly snapshotCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotEndAt'
-     */
-    readonly snapshotEndAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotStartAt'
-     */
-    readonly snapshotStartAt: $PropType['timestamp'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -151,16 +135,16 @@ export interface RingSnapshot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RingSnapshot';
-  primaryKeyApiName: 'ringId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RingSnapshot.ObjectSet;
     props: RingSnapshot.Props;
     linksType: RingSnapshot.Links;
     strictProps: RingSnapshot.StrictProps;
-    requiredProps: 'ringId';
+    requiredProps: 'entityId';
     apiName: 'RingSnapshot';
-    description: 'Stage 4 dendrochronology time-window checkpoint (cloud.itonami.ki.ring) recording bloom count over an ISO-8601 duration with src/domain/index.ts parity.';
+    description: 'A growth-ring snapshot counting blooms within a defined ISO 8601 period.';
     displayName: 'Ring Snapshot';
     icon: {
       type: 'blueprint';
@@ -169,19 +153,30 @@ export interface RingSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blooms: $ObjectMetadata.Link<BloomRecord, true>;
-      charterGates: $ObjectMetadata.Link<KiCharterGate, true>;
+      bloomRecords: $ObjectMetadata.Link<BloomRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ringId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BloomCount'
+       */
+      bloomCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +186,15 @@ export interface RingSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainParityVerified'
-       */
-      domainParityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,63 +204,39 @@ export interface RingSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Period'
+       *   display name: 'OntologyVerificationState'
        */
-      period: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RingDid'
+       *   display name: 'PeriodIso'
        */
-      ringDid: $PropertyDef<'string', 'nullable', 'single'>;
+      periodIso: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ringId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RingRkey'
+       *   display name: 'SnapshotAt'
        */
-      ringRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      snapshotAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RingUri'
+       *   display name: 'UpdatedAt'
        */
-      ringUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotCount'
-       */
-      snapshotCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotEndAt'
-       */
-      snapshotEndAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotStartAt'
-       */
-      snapshotStartAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,7 +246,7 @@ export interface RingSnapshot extends $ObjectTypeDefinition {
     };
     rid: 'ri.RingSnapshot';
     status: 'ACTIVE';
-    titleProperty: 'ringId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -285,7 +256,7 @@ export const RingSnapshot = {
   type: 'object',
   apiName: 'RingSnapshot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ringId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RingSnapshot',

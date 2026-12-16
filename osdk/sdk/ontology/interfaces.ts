@@ -1,1 +1,1 @@
-export { KiGovernedArtifact } from './interfaces/KiGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

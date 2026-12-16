@@ -11,41 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAbsorb {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    absorbDid: {
-      displayName: 'AbsorbDid';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    absorbedAt: {
-      displayName: 'AbsorbedAt';
+    capturedAt: {
+      displayName: 'CapturedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    absorbId: {
-      displayName: 'AbsorbId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    absorbRkey: {
-      displayName: 'AbsorbRkey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    absorbUri: {
-      displayName: 'AbsorbUri';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    content: {
-      displayName: 'Content';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -58,6 +34,12 @@ export namespace recordAbsorb {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -77,17 +59,35 @@ export namespace recordAbsorb {
       nullable: false;
       type: 'string';
     };
-    localOnlyStorageKey: {
-      displayName: 'LocalOnlyStorageKey';
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalPayload: {
+      displayName: 'SignalPayload';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceVertexId: {
-      displayName: 'SourceVertexId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -97,22 +97,19 @@ export namespace recordAbsorb {
     };
   };
 
+  /**
+   * Capture a new signal from koke or hakkou sources into the sap pipeline.
+   */
   export interface Params {
-    readonly absorbDid: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly absorbedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly absorbId: ActionParam.PrimitiveType<'string'>;
-
-    readonly absorbRkey: ActionParam.PrimitiveType<'string'>;
-
-    readonly absorbUri: ActionParam.PrimitiveType<'string'>;
-
-    readonly content: ActionParam.PrimitiveType<'string'>;
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -120,15 +117,24 @@ export namespace recordAbsorb {
 
     readonly inputKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly localOnlyStorageKey: ActionParam.PrimitiveType<'string'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sourceVertexId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalPayload: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Capture a new signal from koke or hakkou sources into the sap pipeline.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAbsorb.Params,
       options?: OP,
@@ -142,26 +148,31 @@ export namespace recordAbsorb {
 }
 
 /**
+ * Capture a new signal from koke or hakkou sources into the sap pipeline.
  *
- * @param {ActionParam.PrimitiveType<"string">} absorbDid
- * @param {ActionParam.PrimitiveType<"timestamp">} absorbedAt
- * @param {ActionParam.PrimitiveType<"string">} absorbId
- * @param {ActionParam.PrimitiveType<"string">} absorbRkey
- * @param {ActionParam.PrimitiveType<"string">} absorbUri
- * @param {ActionParam.PrimitiveType<"string">} content
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} inputKind
- * @param {ActionParam.PrimitiveType<"string">} localOnlyStorageKey
- * @param {ActionParam.PrimitiveType<"string">} sourceVertexId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signalPayload
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAbsorb extends ActionDefinition<recordAbsorb.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAbsorb';
-    description: '';
+    description: 'Capture a new signal from koke or hakkou sources into the sap pipeline.';
     displayName: 'Record Absorb';
     modifiedEntities: {
       AbsorbRecord: {

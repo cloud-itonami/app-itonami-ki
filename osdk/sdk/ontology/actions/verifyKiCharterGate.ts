@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyKiCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adrReference: {
-      displayName: 'AdrReference';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     evaluatedAt: {
       displayName: 'EvaluatedAt';
@@ -35,32 +47,8 @@ export namespace verifyKiCharterGate {
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    failureReason: {
-      displayName: 'FailureReason';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateCode: {
-      displayName: 'GateCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateTitle: {
-      displayName: 'GateTitle';
+    gateVerdict: {
+      displayName: 'GateVerdict';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,17 +59,29 @@ export namespace verifyKiCharterGate {
       nullable: false;
       type: 'string';
     };
-    invariantSummary: {
-      displayName: 'InvariantSummary';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ringId: {
-      displayName: 'RingId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -89,46 +89,44 @@ export namespace verifyKiCharterGate {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
+  /**
+   * Evaluate charter compliance and produce a gate verdict with validation digest.
+   */
   export interface Params {
-    readonly adrReference: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly evaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
-
-    readonly failureReason: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateTitle: ActionParam.PrimitiveType<'string'>;
+    readonly gateVerdict: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invariantSummary: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ringId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdict: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Evaluate charter compliance and produce a gate verdict with validation digest.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyKiCharterGate.Params,
       options?: OP,
@@ -142,26 +140,30 @@ export namespace verifyKiCharterGate {
 }
 
 /**
+ * Evaluate charter compliance and produce a gate verdict with validation digest.
  *
- * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} evaluatedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"string">} failureReason
- * @param {ActionParam.PrimitiveType<"string">} gateCode
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} gateTitle
+ * @param {ActionParam.PrimitiveType<"string">} gateVerdict
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} invariantSummary
- * @param {ActionParam.PrimitiveType<"string">} ringId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdict
  */
 export interface verifyKiCharterGate extends ActionDefinition<verifyKiCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyKiCharterGate';
-    description: '';
+    description: 'Evaluate charter compliance and produce a gate verdict with validation digest.';
     displayName: 'Verify Ki Charter Gate';
     modifiedEntities: {
       KiCharterGate: {
