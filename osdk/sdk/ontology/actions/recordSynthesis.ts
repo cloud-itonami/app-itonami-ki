@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordSynthesis {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    absorbId: {
-      displayName: 'AbsorbId';
+    artifactName: {
+      displayName: 'ArtifactName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    confidencePermille: {
-      displayName: 'ConfidencePermille';
+    confidence: {
+      displayName: 'Confidence';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,6 +41,12 @@ export namespace recordSynthesis {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,41 +59,41 @@ export namespace recordSynthesis {
       nullable: false;
       type: 'string';
     };
-    model: {
-      displayName: 'Model';
+    hasInference: {
+      displayName: 'HasInference';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    modelName: {
+      displayName: 'ModelName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    synthesis: {
-      displayName: 'Synthesis';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    synthesisDid: {
-      displayName: 'SynthesisDid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    synthesisRkey: {
-      displayName: 'SynthesisRkey';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     synthesizedAt: {
       displayName: 'SynthesizedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    synthesizeUri: {
-      displayName: 'SynthesizeUri';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -97,38 +103,46 @@ export namespace recordSynthesis {
     };
   };
 
+  /**
+   * Produce a synthesized artifact from absorbed inputs, recording name, confidence, and model.
+   */
   export interface Params {
-    readonly absorbId: ActionParam.PrimitiveType<'string'>;
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
 
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly confidencePermille: ActionParam.PrimitiveType<'integer'>;
+    readonly confidence: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly model: ActionParam.PrimitiveType<'string'>;
+    readonly hasInference?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly synthesis: ActionParam.PrimitiveType<'string'>;
+    readonly modelName: ActionParam.PrimitiveType<'string'>;
 
-    readonly synthesisDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly synthesisRkey: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly synthesizedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly synthesizedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly synthesizeUri: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Produce a synthesized artifact from absorbed inputs, recording name, confidence, and model.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: recordSynthesis.Params,
       options?: OP,
@@ -142,26 +156,32 @@ export namespace recordSynthesis {
 }
 
 /**
+ * Produce a synthesized artifact from absorbed inputs, recording name, confidence, and model.
  *
- * @param {ActionParam.PrimitiveType<"string">} absorbId
- * @param {ActionParam.PrimitiveType<"string">} artifactId
- * @param {ActionParam.PrimitiveType<"integer">} confidencePermille
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} model
- * @param {ActionParam.PrimitiveType<"string">} synthesis
- * @param {ActionParam.PrimitiveType<"string">} synthesisDid
- * @param {ActionParam.PrimitiveType<"string">} synthesisRkey
- * @param {ActionParam.PrimitiveType<"timestamp">} synthesizedAt
- * @param {ActionParam.PrimitiveType<"string">} synthesizeUri
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasInference]
+ * @param {ActionParam.PrimitiveType<"string">} modelName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [synthesizedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordSynthesis extends ActionDefinition<recordSynthesis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordSynthesis';
-    description: '';
+    description: 'Produce a synthesized artifact from absorbed inputs, recording name, confidence, and model.';
     displayName: 'Record Synthesis';
     modifiedEntities: {
       SynthesisRecord: {

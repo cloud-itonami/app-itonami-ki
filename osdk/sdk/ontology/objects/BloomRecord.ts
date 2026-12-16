@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SynthesisRecord } from './SynthesisRecord.js';
 import type { RingSnapshot } from './RingSnapshot.js';
+import type { RouteRecord } from './RouteRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,55 +19,39 @@ import type {
 
 export namespace BloomRecord {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'bloomDid'
-    | 'bloomId'
-    | 'bloomRkey'
-    | 'bloomUri'
+    | 'bloomStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isPublic'
+    | 'ontologyVerificationState'
     | 'publishedAt'
-    | 'ringId'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ringSnapshot: $SingleLinkAccessor<RingSnapshot>;
-    readonly synthesisRecord: $SingleLinkAccessor<SynthesisRecord>;
+    readonly ringSnapshots: RingSnapshot.ObjectSet;
+    readonly routeRecords: $SingleLinkAccessor<RouteRecord>;
+    readonly synthesisRecords: $SingleLinkAccessor<SynthesisRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'BloomStatus'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly bloomStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BloomDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bloomDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BloomId'
-     */
-    readonly bloomId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BloomRkey'
-     */
-    readonly bloomRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BloomUri'
-     */
-    readonly bloomUri: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +67,12 @@ export namespace BloomRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -94,15 +85,33 @@ export namespace BloomRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsPublic'
+     */
+    readonly isPublic: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ringId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +139,16 @@ export interface BloomRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'BloomRecord';
-  primaryKeyApiName: 'bloomId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: BloomRecord.ObjectSet;
     props: BloomRecord.Props;
     linksType: BloomRecord.Links;
     strictProps: BloomRecord.StrictProps;
-    requiredProps: 'bloomId';
+    requiredProps: 'entityId';
     apiName: 'BloomRecord';
-    description: 'Stage 3 phloem publication record (cloud.itonami.ki.bloom) linked to an upstream SynthesisRecord and optionally captured by a RingSnapshot.';
+    description: 'A published artifact record marking a synthesis as publicly available within the local store.';
     displayName: 'Bloom Record';
     icon: {
       type: 'blueprint';
@@ -148,49 +157,32 @@ export interface BloomRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ringSnapshot: $ObjectMetadata.Link<RingSnapshot, false>;
-      synthesisRecord: $ObjectMetadata.Link<SynthesisRecord, false>;
+      ringSnapshots: $ObjectMetadata.Link<RingSnapshot, true>;
+      routeRecords: $ObjectMetadata.Link<RouteRecord, false>;
+      synthesisRecords: $ObjectMetadata.Link<SynthesisRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bloomId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'BloomStatus'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      bloomStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BloomDid'
+       *   display name: 'CanonicalTargetId'
        */
-      bloomDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BloomId'
-       */
-      bloomId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BloomRkey'
-       */
-      bloomRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BloomUri'
-       */
-      bloomUri: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,6 +198,12 @@ export interface BloomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -218,15 +216,33 @@ export interface BloomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsPublic'
+       */
+      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ringId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +252,7 @@ export interface BloomRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.BloomRecord';
     status: 'ACTIVE';
-    titleProperty: 'bloomId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +262,7 @@ export const BloomRecord = {
   type: 'object',
   apiName: 'BloomRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bloomId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.BloomRecord',

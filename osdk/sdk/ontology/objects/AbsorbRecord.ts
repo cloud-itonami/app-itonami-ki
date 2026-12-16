@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SynthesisRecord } from './SynthesisRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,62 +19,40 @@ import type {
 
 export namespace AbsorbRecord {
   export type PropertyKeys =
-    | 'absorbDid'
-    | 'absorbedAt'
-    | 'absorbId'
-    | 'absorbRkey'
-    | 'absorbUri'
-    | 'content'
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'inputKind'
-    | 'localOnlyStorageKey'
-    | 'sourceVertexId'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signalPayload'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly syntheses: SynthesisRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly synthesisRecords: SynthesisRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AbsorbDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly absorbDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AbsorbedAt'
+     *   display name: 'CapturedAt'
      */
-    readonly absorbedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AbsorbId'
-     */
-    readonly absorbId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AbsorbRkey'
-     */
-    readonly absorbRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AbsorbUri'
-     */
-    readonly absorbUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Content'
-     */
-    readonly content: $PropType['string'] | undefined;
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +65,12 @@ export namespace AbsorbRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -106,15 +92,33 @@ export namespace AbsorbRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LocalOnlyStorageKey'
+     *   display name: 'IsVerified'
      */
-    readonly localOnlyStorageKey: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceVertexId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceVertexId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalPayload'
+     */
+    readonly signalPayload: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -142,16 +146,16 @@ export interface AbsorbRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AbsorbRecord';
-  primaryKeyApiName: 'absorbId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AbsorbRecord.ObjectSet;
     props: AbsorbRecord.Props;
     linksType: AbsorbRecord.Links;
     strictProps: AbsorbRecord.StrictProps;
-    requiredProps: 'absorbId';
+    requiredProps: 'entityId';
     apiName: 'AbsorbRecord';
-    description: 'Stage 1 xylem signal intake record (cloud.itonami.ki.absorb) from koke (fixation), hakkou (ferment), or transfer sources.';
+    description: 'A captured signal from koke (moss fixation) or hakkou (fermentation) sources, representing raw sap intake.';
     displayName: 'Absorb Record';
     icon: {
       type: 'blueprint';
@@ -160,54 +164,32 @@ export interface AbsorbRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      syntheses: $ObjectMetadata.Link<SynthesisRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      synthesisRecords: $ObjectMetadata.Link<SynthesisRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'absorbId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AbsorbDid'
+       *   display name: 'CanonicalTargetId'
        */
-      absorbDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AbsorbedAt'
+       *   display name: 'CapturedAt'
        */
-      absorbedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AbsorbId'
-       */
-      absorbId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AbsorbRkey'
-       */
-      absorbRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AbsorbUri'
-       */
-      absorbUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Content'
-       */
-      content: $PropertyDef<'string', 'nullable', 'single'>;
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +202,12 @@ export interface AbsorbRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,15 +229,33 @@ export interface AbsorbRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalOnlyStorageKey'
+       *   display name: 'IsVerified'
        */
-      localOnlyStorageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceVertexId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceVertexId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalPayload'
+       */
+      signalPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +265,7 @@ export interface AbsorbRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.AbsorbRecord';
     status: 'ACTIVE';
-    titleProperty: 'absorbId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +275,7 @@ export const AbsorbRecord = {
   type: 'object',
   apiName: 'AbsorbRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'absorbId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AbsorbRecord',

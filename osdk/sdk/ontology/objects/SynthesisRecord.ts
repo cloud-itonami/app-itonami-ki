@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AbsorbRecord } from './AbsorbRecord.js';
 import type { BloomRecord } from './BloomRecord.js';
+import type { KiCharterGate } from './KiCharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,45 +19,47 @@ import type {
 
 export namespace SynthesisRecord {
   export type PropertyKeys =
-    | 'absorbId'
-    | 'artifactId'
-    | 'confidencePermille'
+    | 'artifactName'
+    | 'canonicalTargetId'
+    | 'confidence'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'model'
-    | 'synthesis'
-    | 'synthesisDid'
-    | 'synthesisRkey'
+    | 'hasInference'
+    | 'modelName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'synthesizedAt'
-    | 'synthesizeUri'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly absorbRecord: $SingleLinkAccessor<AbsorbRecord>;
-    readonly blooms: BloomRecord.ObjectSet;
+    readonly absorbRecords: $SingleLinkAccessor<AbsorbRecord>;
+    readonly bloomRecords: BloomRecord.ObjectSet;
+    readonly charterGates: $SingleLinkAccessor<KiCharterGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AbsorbId'
+     *   display name: 'ArtifactName'
      */
-    readonly absorbId: $PropType['string'] | undefined;
+    readonly artifactName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidencePermille'
+     *   display name: 'Confidence'
      */
-    readonly confidencePermille: $PropType['integer'] | undefined;
+    readonly confidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +75,12 @@ export namespace SynthesisRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,27 +93,27 @@ export namespace SynthesisRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Model'
+     *   display name: 'HasInference'
      */
-    readonly model: $PropType['string'] | undefined;
+    readonly hasInference: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Synthesis'
+     *   display name: 'ModelName'
      */
-    readonly synthesis: $PropType['string'] | undefined;
+    readonly modelName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SynthesisDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly synthesisDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SynthesisRkey'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly synthesisRkey: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,9 +123,9 @@ export namespace SynthesisRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SynthesizeUri'
+     *   display name: 'UpdatedAt'
      */
-    readonly synthesizeUri: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +153,16 @@ export interface SynthesisRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SynthesisRecord';
-  primaryKeyApiName: 'artifactId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SynthesisRecord.ObjectSet;
     props: SynthesisRecord.Props;
     linksType: SynthesisRecord.Links;
     strictProps: SynthesisRecord.StrictProps;
-    requiredProps: 'artifactId';
+    requiredProps: 'entityId';
     apiName: 'SynthesisRecord';
-    description: 'Stage 2 vascular synthesis artifact (cloud.itonami.ki.synthesis) with integer permille confidence (0..1000) linked to an upstream AbsorbRecord.';
+    description: 'A synthesized artifact produced from absorbed inputs, recording name, confidence, and model without LLM inference.';
     displayName: 'Synthesis Record';
     icon: {
       type: 'blueprint';
@@ -162,37 +171,38 @@ export interface SynthesisRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      absorbRecord: $ObjectMetadata.Link<AbsorbRecord, false>;
-      blooms: $ObjectMetadata.Link<BloomRecord, true>;
+      absorbRecords: $ObjectMetadata.Link<AbsorbRecord, false>;
+      bloomRecords: $ObjectMetadata.Link<BloomRecord, true>;
+      charterGates: $ObjectMetadata.Link<KiCharterGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'artifactId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AbsorbId'
+       *   display name: 'ArtifactName'
        */
-      absorbId: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidencePermille'
+       *   display name: 'Confidence'
        */
-      confidencePermille: $PropertyDef<'integer', 'nullable', 'single'>;
+      confidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +218,12 @@ export interface SynthesisRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -220,27 +236,27 @@ export interface SynthesisRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Model'
+       *   display name: 'HasInference'
        */
-      model: $PropertyDef<'string', 'nullable', 'single'>;
+      hasInference: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Synthesis'
+       *   display name: 'ModelName'
        */
-      synthesis: $PropertyDef<'string', 'nullable', 'single'>;
+      modelName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SynthesisDid'
+       *   display name: 'OntologyVerificationState'
        */
-      synthesisDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SynthesisRkey'
+       *   display name: 'RepositoryAnchorId'
        */
-      synthesisRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,9 +266,9 @@ export interface SynthesisRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SynthesizeUri'
+       *   display name: 'UpdatedAt'
        */
-      synthesizeUri: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +278,7 @@ export interface SynthesisRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.SynthesisRecord';
     status: 'ACTIVE';
-    titleProperty: 'artifactId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +288,7 @@ export const SynthesisRecord = {
   type: 'object',
   apiName: 'SynthesisRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'artifactId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SynthesisRecord',

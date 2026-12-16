@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ki
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kisapontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-ki")
+  (:iri-base "https://itonami.cloud/ns/ki-sap-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :ki-sap-ontology/AbsorbRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ki-sap-ontology/entityId)
+    (:required [:ki-sap-ontology/entityId :ki-sap-ontology/inputKind :ki-sap-ontology/capturedAt :ki-sap-ontology/signalPayload :ki-sap-ontology/isVerified])
+    (:invariant "A BloomRecord may only exist if a linked SynthesisRecord has a passing KiCharterGate with executionMode VALIDATE_AND_EXECUTE.")
+    (:meaning "Enforces that every synthesis must pass through a charter gate before bloom publication."))
+
+  (class :ki-sap-ontology/SynthesisRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ki-sap-ontology/entityId)
+    (:required [:ki-sap-ontology/entityId :ki-sap-ontology/artifactName :ki-sap-ontology/confidence :ki-sap-ontology/modelName :ki-sap-ontology/synthesizedAt :ki-sap-ontology/hasInference])
+    (:invariant "A SynthesisRecord must reference at least one AbsorbRecord with isVerified equal to true.")
+    (:meaning "Guarantees that synthesis inputs are traceable to verified absorb records."))
+
+  (class :ki-sap-ontology/BloomRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ki-sap-ontology/entityId)
+    (:required [:ki-sap-ontology/entityId :ki-sap-ontology/publishedAt :ki-sap-ontology/bloomStatus :ki-sap-ontology/isPublic])
+    (:invariant "A RingSnapshot's bloomCount must equal the count of linked BloomRecords whose publishedAt falls within the periodIso range.")
+    (:meaning "Ensures ring snapshots accurately reflect bloom counts within their declared period."))
+
+  (class :ki-sap-ontology/RingSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ki-sap-ontology/entityId)
+    (:required [:ki-sap-ontology/entityId :ki-sap-ontology/periodIso :ki-sap-ontology/bloomCount :ki-sap-ontology/snapshotAt])
+    (:invariant "A RouteRecord with isComplete true must have a non-null completedAt and a routePath containing at least one AbsorbRecord and one BloomRecord")
+    (:meaning "Tracks end-to-end pipeline traversal from signal capture to publication."))
+
+  (class :ki-sap-ontology/KiCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ki-sap-ontology/entityId)
+    (:required [:ki-sap-ontology/entityId :ki-sap-ontology/gateVerdict :ki-sap-ontology/evaluatedAt :ki-sap-ontology/statusLabel])
+    (:invariant "All KiCharterGate instances must have egressPermitted equal to false; any gate with egressPermitted true is a policy violation.")
+    (:meaning "Enforces the no-external-communication constraint of the Ki baseline."))
+
+  (class :ki-sap-ontology/RouteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ki-sap-ontology/entityId)
+    (:required [:ki-sap-ontology/entityId :ki-sap-ontology/routePath :ki-sap-ontology/startedAt :ki-sap-ontology/completedAt :ki-sap-ontology/isComplete])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded path through the sap pipeline, tracking the flow from absorb through synthesize to bloom."))
+
+  (relation :ki-sap-ontology/absorbFeedsSynthesis
+    (:from :ki-sap-ontology/AbsorbRecord)
+    (:to :ki-sap-ontology/SynthesisRecord)
+    (:foreign-key :ki-sap-ontology/entityId))
+
+  (relation :ki-sap-ontology/synthesisBlooms
+    (:from :ki-sap-ontology/SynthesisRecord)
+    (:to :ki-sap-ontology/BloomRecord)
+    (:foreign-key :ki-sap-ontology/entityId))
+
+  (relation :ki-sap-ontology/bloomCountsInRing
+    (:from :ki-sap-ontology/BloomRecord)
+    (:to :ki-sap-ontology/RingSnapshot)
+    (:foreign-key :ki-sap-ontology/entityId))
+
+  (relation :ki-sap-ontology/charterGateAuthorizes
+    (:from :ki-sap-ontology/KiCharterGate)
+    (:to :ki-sap-ontology/SynthesisRecord)
+    (:foreign-key :ki-sap-ontology/entityId))
+
+  (relation :ki-sap-ontology/routeTraverses
+    (:from :ki-sap-ontology/RouteRecord)
+    (:to :ki-sap-ontology/BloomRecord)
+    (:foreign-key :ki-sap-ontology/entityId))
+
+  (cross-relation :ki-sap-ontology/kiSapOntologyToRepositoryAnchor
+    (:from :ki-sap-ontology/AbsorbRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ki-sap-ontology/repositoryAnchorId))
+
+  (cross-relation :ki-sap-ontology/kiSapOntologyToCanonicalParent
+    (:from :ki-sap-ontology/AbsorbRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ki-sap-ontology/canonicalTargetId))
+
+  (action :ki-sap-ontology/record-absorb
+    (:target :ki-sap-ontology/AbsorbRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Capture a new signal from koke or hakkou sources into the sap pipeline."))
+
+  (action :ki-sap-ontology/record-synthesis
+    (:target :ki-sap-ontology/SynthesisRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a synthesized artifact from absorbed inputs, recording name, confidence, and model."))
+
+  (action :ki-sap-ontology/record-bloom
+    (:target :ki-sap-ontology/BloomRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a synthesis record as published within the local store."))
+
+  (action :ki-sap-ontology/record-ring-snapshot
+    (:target :ki-sap-ontology/RingSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Count blooms within an ISO 8601 period and create a growth-ring snapshot."))
+
+  (action :ki-sap-ontology/verify-ki-charter-gate
+    (:target :ki-sap-ontology/KiCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate charter compliance and produce a gate verdict with validation digest."))
+
+  (action :ki-sap-ontology/record-route
+    (:target :ki-sap-ontology/RouteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the path through the sap pipeline from absorb through synthesize to bloom."))
+
+)

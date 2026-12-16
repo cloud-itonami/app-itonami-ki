@@ -1,21 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  ABSORB_INPUT_KINDS,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  KI_CHARTER_GATES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -27,466 +23,532 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-// 1 Interface: KiGovernedArtifact
-export const kiGovernedArtifact = defineInterface({
-  apiName: "KiGovernedArtifact",
-  displayName: "Ki Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-ki (Ki 樹液/sap) vascular synthesis objects governed under charter gates KI1-KI7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: kiGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: AbsorbRecord (cloud.itonami.ki.absorb)
-export const absorbRecord = defineObject({
+export const objAbsorbRecord = defineObject({
   apiName: "AbsorbRecord",
   displayName: "Absorb Record",
   pluralDisplayName: "Absorb Records",
-  description:
-    "Stage 1 xylem signal intake record (cloud.itonami.ki.absorb) from koke (fixation), hakkou (ferment), or transfer sources.",
-  primaryKeyPropertyApiName: "absorbId",
-  titlePropertyApiName: "absorbId",
+  description: "A captured signal from koke (moss fixation) or hakkou (fermentation) sources, representing raw sap intake.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    absorbId: str(),
-    absorbDid: str(),
-    absorbUri: str(),
-    absorbRkey: str(),
-    sourceVertexId: str(),
+    entityId: str(),
     inputKind: str(),
-    content: str(),
-    localOnlyStorageKey: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    absorbedAt: ts(),
+    capturedAt: ts(),
+    signalPayload: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 2/6: SynthesisRecord (cloud.itonami.ki.synthesis)
-export const synthesisRecord = defineObject({
+export const objSynthesisRecord = defineObject({
   apiName: "SynthesisRecord",
   displayName: "Synthesis Record",
   pluralDisplayName: "Synthesis Records",
-  description:
-    "Stage 2 vascular synthesis artifact (cloud.itonami.ki.synthesis) with integer permille confidence (0..1000) linked to an upstream AbsorbRecord.",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "artifactId",
+  description: "A synthesized artifact produced from absorbed inputs, recording name, confidence, and model without LLM inference.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    artifactId: str(),
-    synthesisDid: str(),
-    synthesizeUri: str(),
-    synthesisRkey: str(),
-    absorbId: str(),
-    synthesis: str(),
-    confidencePermille: int(),
-    model: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    artifactName: str(),
+    confidence: dbl(),
+    modelName: str(),
     synthesizedAt: ts(),
+    hasInference: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 3/6: BloomRecord (cloud.itonami.ki.bloom)
-export const bloomRecord = defineObject({
+export const objBloomRecord = defineObject({
   apiName: "BloomRecord",
   displayName: "Bloom Record",
   pluralDisplayName: "Bloom Records",
-  description:
-    "Stage 3 phloem publication record (cloud.itonami.ki.bloom) linked to an upstream SynthesisRecord and optionally captured by a RingSnapshot.",
-  primaryKeyPropertyApiName: "bloomId",
-  titlePropertyApiName: "bloomId",
+  description: "A published artifact record marking a synthesis as publicly available within the local store.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    bloomId: str(),
-    bloomDid: str(),
-    bloomUri: str(),
-    bloomRkey: str(),
-    artifactId: str(),
-    ringId: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
     publishedAt: ts(),
+    bloomStatus: str(),
+    isPublic: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 4/6: RingSnapshot (cloud.itonami.ki.ring)
-export const ringSnapshot = defineObject({
+export const objRingSnapshot = defineObject({
   apiName: "RingSnapshot",
   displayName: "Ring Snapshot",
   pluralDisplayName: "Ring Snapshots",
-  description:
-    "Stage 4 dendrochronology time-window checkpoint (cloud.itonami.ki.ring) recording bloom count over an ISO-8601 duration with src/domain/index.ts parity.",
-  primaryKeyPropertyApiName: "ringId",
-  titlePropertyApiName: "ringId",
+  description: "A growth-ring snapshot counting blooms within a defined ISO 8601 period.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ringId: str(),
-    ringDid: str(),
-    ringUri: str(),
-    ringRkey: str(),
-    period: str(),
-    snapshotCount: int(),
-    snapshotStartAt: ts(),
-    snapshotEndAt: ts(),
-    domainParityVerified: bool(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    periodIso: str(),
+    bloomCount: int(),
+    snapshotAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5/6: KiCharterGate (KI1-KI7)
-export const kiCharterGate = defineObject({
+export const objKiCharterGate = defineObject({
   apiName: "KiCharterGate",
   displayName: "Ki Charter Gate",
   pluralDisplayName: "Ki Charter Gates",
-  description:
-    "Fail-closed Ki charter gate (KI1-KI7) enforcing absorb input validation, causal stage ordering, integer permille confidence bounds, deterministic vascular parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and control-plane hygiene.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  description: "A governance gate enforcing charter compliance before execution, with verdict and validation digest.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    ringId: str(),
-    gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
-    verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    gateVerdict: str(),
     evaluatedAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: KiGateReceipt
-export const kiGateReceipt = defineObject({
-  apiName: "KiGateReceipt",
-  displayName: "Ki Gate Receipt",
-  pluralDisplayName: "Ki Gate Receipts",
-  description:
-    "Verifiable admission and execution receipt for a Ki charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateCode",
+export const objRouteRecord = defineObject({
+  apiName: "RouteRecord",
+  displayName: "Route Record",
+  pluralDisplayName: "Route Records",
+  description: "A recorded path through the sap pipeline, tracking the flow from absorb through synthesize to bloom.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    gateId: str(),
-    gateCode: str(),
-    targetId: str(),
-    actor: str(),
-    executionPlane: str(),
-    verdict: str(),
-    dryRunDigest: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    recordedAt: ts(),
+    entityId: str(),
+    routePath: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5 LinkTypes (10 directed links)
-export const linkAbsorbToSyntheses = defineLink({
-  apiName: "absorbToSyntheses",
+export const linkAbsorbFeedsSynthesis = defineLink({
+  apiName: "absorbFeedsSynthesis",
   one: {
-    object: absorbRecord,
+    object: objAbsorbRecord,
     metadata: {
-      apiName: "syntheses",
-      displayName: "Synthesis Record",
-      pluralDisplayName: "Synthesis Records",
+      apiName: "synthesisRecords",
+      displayName: "synthesisRecords",
+      pluralDisplayName: "synthesisRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: synthesisRecord,
+    object: objSynthesisRecord,
     metadata: {
-      apiName: "absorbRecord",
-      displayName: "Absorb Record",
-      pluralDisplayName: "Absorb Records",
+      apiName: "absorbRecords",
+      displayName: "absorbRecords",
+      pluralDisplayName: "absorbRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "absorbId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSynthesisToBlooms = defineLink({
-  apiName: "synthesisToBlooms",
+export const linkSynthesisBlooms = defineLink({
+  apiName: "synthesisBlooms",
   one: {
-    object: synthesisRecord,
+    object: objSynthesisRecord,
     metadata: {
-      apiName: "blooms",
-      displayName: "Bloom Record",
-      pluralDisplayName: "Bloom Records",
+      apiName: "bloomRecords",
+      displayName: "bloomRecords",
+      pluralDisplayName: "bloomRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: bloomRecord,
+    object: objBloomRecord,
     metadata: {
-      apiName: "synthesisRecord",
-      displayName: "Synthesis Record",
-      pluralDisplayName: "Synthesis Records",
+      apiName: "synthesisRecords",
+      displayName: "synthesisRecords",
+      pluralDisplayName: "synthesisRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "artifactId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRingToBlooms = defineLink({
-  apiName: "ringToBlooms",
+export const linkBloomCountsInRing = defineLink({
+  apiName: "bloomCountsInRing",
   one: {
-    object: ringSnapshot,
+    object: objBloomRecord,
     metadata: {
-      apiName: "blooms",
-      displayName: "Bloom Record",
-      pluralDisplayName: "Bloom Records",
+      apiName: "ringSnapshots",
+      displayName: "ringSnapshots",
+      pluralDisplayName: "ringSnapshots",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: bloomRecord,
+    object: objRingSnapshot,
     metadata: {
-      apiName: "ringSnapshot",
-      displayName: "Ring Snapshot",
-      pluralDisplayName: "Ring Snapshots",
+      apiName: "bloomRecords",
+      displayName: "bloomRecords",
+      pluralDisplayName: "bloomRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ringId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRingToCharterGates = defineLink({
-  apiName: "ringToCharterGates",
+export const linkCharterGateAuthorizes = defineLink({
+  apiName: "charterGateAuthorizes",
   one: {
-    object: ringSnapshot,
+    object: objKiCharterGate,
+    metadata: {
+      apiName: "synthesisRecords",
+      displayName: "synthesisRecords",
+      pluralDisplayName: "synthesisRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSynthesisRecord,
     metadata: {
       apiName: "charterGates",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      displayName: "charterGates",
+      pluralDisplayName: "charterGates",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: kiCharterGate,
-    metadata: {
-      apiName: "ringSnapshot",
-      displayName: "Ring Snapshot",
-      pluralDisplayName: "Ring Snapshots",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "ringId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCharterGateToGateReceipts = defineLink({
-  apiName: "charterGateToGateReceipts",
+export const linkRouteTraverses = defineLink({
+  apiName: "routeTraverses",
   one: {
-    object: kiCharterGate,
+    object: objRouteRecord,
     metadata: {
-      apiName: "gateReceipts",
-      displayName: "Gate Receipt",
-      pluralDisplayName: "Gate Receipts",
+      apiName: "bloomRecords",
+      displayName: "bloomRecords",
+      pluralDisplayName: "bloomRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: kiGateReceipt,
+    object: objBloomRecord,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      apiName: "routeRecords",
+      displayName: "routeRecords",
+      pluralDisplayName: "routeRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-// 5 ActionTypes (all enforcing VALIDATE_ONLY -> VALIDATE_AND_EXECUTE with SHA-256 ticket binding)
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kiSapOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kiSapOntologyGovernedRecords",
+      displayName: "kiSapOntologyGovernedRecords",
+      pluralDisplayName: "kiSapOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAbsorbRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kiSapOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kiSapOntologyDomainItems",
+      displayName: "kiSapOntologyDomainItems",
+      pluralDisplayName: "kiSapOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAbsorbRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRecordAbsorb = defineCreateObjectAction({
-  objectType: absorbRecord,
+  objectType: objAbsorbRecord,
   apiName: "record-absorb",
   displayName: "Record Absorb",
+  description: "Capture a new signal from koke or hakkou sources into the sap pipeline.",
   status: "active",
   parameterConfiguration: {
-    absorbId: requiredStr(),
-    absorbDid: requiredStr(),
-    absorbUri: requiredStr(),
-    absorbRkey: requiredStr(),
-    sourceVertexId: requiredStr(),
-    inputKind: requiredChoice(ABSORB_INPUT_KINDS),
-    content: requiredStr(),
-    localOnlyStorageKey: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    absorbedAt: requiredTs(),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    inputKind: reqStr(),
+    capturedAt: reqTs(),
+    signalPayload: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRecordSynthesis = defineCreateObjectAction({
-  objectType: synthesisRecord,
+  objectType: objSynthesisRecord,
   apiName: "record-synthesis",
   displayName: "Record Synthesis",
+  description: "Produce a synthesized artifact from absorbed inputs, recording name, confidence, and model.",
   status: "active",
   parameterConfiguration: {
-    artifactId: requiredStr(),
-    synthesisDid: requiredStr(),
-    synthesizeUri: requiredStr(),
-    synthesisRkey: requiredStr(),
-    absorbId: requiredStr(),
-    synthesis: requiredStr(),
-    confidencePermille: requiredInt(),
-    model: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    synthesizedAt: requiredTs(),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    artifactName: reqStr(),
+    confidence: reqDbl(),
+    modelName: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRecordBloom = defineCreateObjectAction({
-  objectType: bloomRecord,
+  objectType: objBloomRecord,
   apiName: "record-bloom",
   displayName: "Record Bloom",
+  description: "Mark a synthesis record as published within the local store.",
   status: "active",
   parameterConfiguration: {
-    bloomId: requiredStr(),
-    bloomDid: requiredStr(),
-    bloomUri: requiredStr(),
-    bloomRkey: requiredStr(),
-    artifactId: requiredStr(),
-    ringId: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    publishedAt: requiredTs(),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    publishedAt: reqTs(),
+    bloomStatus: reqStr(),
+    isPublic: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRecordRingSnapshot = defineCreateObjectAction({
-  objectType: ringSnapshot,
+  objectType: objRingSnapshot,
   apiName: "record-ring-snapshot",
   displayName: "Record Ring Snapshot",
+  description: "Count blooms within an ISO 8601 period and create a growth-ring snapshot.",
   status: "active",
   parameterConfiguration: {
-    ringId: requiredStr(),
-    ringDid: requiredStr(),
-    ringUri: requiredStr(),
-    ringRkey: requiredStr(),
-    period: requiredStr(),
-    snapshotCount: requiredInt(),
-    snapshotStartAt: requiredTs(),
-    snapshotEndAt: requiredTs(),
-    domainParityVerified: requiredBool(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    periodIso: reqStr(),
+    bloomCount: reqInt(),
+    snapshotAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionVerifyKiCharterGate = defineCreateObjectAction({
-  objectType: kiCharterGate,
+  objectType: objKiCharterGate,
   apiName: "verify-ki-charter-gate",
   displayName: "Verify Ki Charter Gate",
+  description: "Evaluate charter compliance and produce a gate verdict with validation digest.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    ringId: requiredStr(),
-    gateCode: requiredChoice(KI_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    entityId: reqStr(),
+    gateVerdict: reqStr(),
+    evaluatedAt: reqTs(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordRoute = defineCreateObjectAction({
+  objectType: objRouteRecord,
+  apiName: "record-route",
+  displayName: "Record Route",
+  description: "Log the path through the sap pipeline from absorb through synthesize to bloom.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    routePath: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
